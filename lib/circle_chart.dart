@@ -18,6 +18,7 @@ class CircleChart extends StatefulWidget {
   /// The [CirclePainter] constructor has two required parameters that are [progressNumber] and
   /// [maxNumber]. Also have some default parameter and optional parameters.
   CircleChart({
+    Key? key,
     required this.progressNumber,
     required this.maxNumber,
     this.animationDuration = const Duration(seconds: 1),
@@ -25,7 +26,7 @@ class CircleChart extends StatefulWidget {
     this.progressColor,
     this.width = 128,
     this.height = 128,
-  }) {
+  }) : super(key: key) {
     assert(progressNumber > 0 && maxNumber > 0 && progressNumber < maxNumber);
   }
 

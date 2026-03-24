@@ -2,7 +2,7 @@ import 'package:circle_chart/circle_chart.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -40,11 +40,7 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Container(
-              child: CircleChart(progressNumber: 4, maxNumber: 10),
-            )
-          ],
+          children: <Widget>[CircleChart(progressNumber: 4, maxNumber: 10)],
         ),
       ),
     );
