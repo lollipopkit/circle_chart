@@ -22,8 +22,8 @@ class CircleChart extends StatefulWidget {
     this.width = 128,
     this.height = 128,
   })  : assert(maxNumber > 0, 'maxNumber must be greater than 0'),
-        assert(progressNumber > 0 && progressNumber < maxNumber,
-            'progressNumber must be greater than 0 and less than maxNumber'),
+        assert(progressNumber >= 0 && progressNumber < maxNumber,
+            'progressNumber must be greater than or equal to 0 and less than maxNumber'),
         super(key: key);
 
   @override
@@ -32,11 +32,10 @@ class CircleChart extends StatefulWidget {
 
 class CircleChartState extends State<CircleChart>
     with SingleTickerProviderStateMixin {
-  late CirclePainter _painter;
   late Animation<double> _animation;
   late AnimationController _controller;
   double _fraction = 0.0;
-  double _lastProgressNumber = 0.01;
+  double _lastProgressNumber = 0.0;
 
   @override
   void initState() {
@@ -51,19 +50,7 @@ class CircleChartState extends State<CircleChart>
           _fraction = _animation.value;
         });
       });
-    _painter = _createPainter();
     _controller.forward();
-  }
-
-  CirclePainter _createPainter() {
-    return CirclePainter(
-      getFraction: () => _fraction,
-      progressNumber: widget.progressNumber,
-      lastProgressNumber: _lastProgressNumber,
-      maxNumber: widget.maxNumber,
-      backgroundColor: widget.backgroundColor,
-      progressColor: widget.progressColor,
-    );
   }
 
   @override
@@ -77,7 +64,6 @@ class CircleChartState extends State<CircleChart>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.progressNumber != widget.progressNumber) {
       _lastProgressNumber = oldWidget.progressNumber;
-      _painter = _createPainter();
       _controller.reset();
       _controller.forward();
     }
@@ -93,7 +79,16 @@ class CircleChartState extends State<CircleChart>
         aspectRatio: 1.0,
         child: AnimatedBuilder(
           animation: _controller,
-          builder: (_, __) => CustomPaint(painter: _painter),
+          builder: (_, __) => CustomPaint(
+            painter: CirclePainter(
+              fraction: _fraction,
+              progressNumber: widget.progressNumber,
+              lastProgressNumber: _lastProgressNumber,
+              maxNumber: widget.maxNumber,
+              backgroundColor: widget.backgroundColor,
+              progressColor: widget.progressColor,
+            ),
+          ),
         ),
       ),
     );

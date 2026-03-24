@@ -8,7 +8,7 @@ class CirclePainter extends CustomPainter {
   final double progressNumber;
   final double lastProgressNumber;
   final int maxNumber;
-  final double Function() getFraction;
+  final double fraction;
   final Paint _backgroundPaint;
   final Paint _progressPaint;
 
@@ -16,7 +16,7 @@ class CirclePainter extends CustomPainter {
     required this.progressNumber,
     required this.lastProgressNumber,
     required this.maxNumber,
-    required this.getFraction,
+    required this.fraction,
     this.backgroundColor,
     this.progressColor,
   })  : _backgroundPaint = Paint()
@@ -35,7 +35,6 @@ class CirclePainter extends CustomPainter {
     canvas.drawArc(
         Offset.zero & size, -math.pi, 2 * math.pi, false, _backgroundPaint);
 
-    final double fraction = getFraction();
     final double lastPercent = lastProgressNumber / maxNumber;
     final double expectPercent = progressNumber / maxNumber;
     final double realtimePercent =
@@ -50,7 +49,7 @@ class CirclePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(CirclePainter oldDelegate) {
-    return oldDelegate.getFraction() != getFraction() ||
+    return oldDelegate.fraction != fraction ||
         oldDelegate.progressNumber != progressNumber;
   }
 }
