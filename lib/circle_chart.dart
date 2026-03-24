@@ -3,9 +3,6 @@ library circle_chart;
 import 'package:circle_chart/circle_painter.dart';
 import 'package:flutter/material.dart';
 
-/// This [CircleChart] chart widget kind of StatefulWidget widget that create animated
-/// circle chart.
-
 class CircleChart extends StatefulWidget {
   final double progressNumber;
   final int maxNumber;
@@ -15,8 +12,6 @@ class CircleChart extends StatefulWidget {
   final Color? progressColor;
   final Color? backgroundColor;
 
-  /// The [CirclePainter] constructor has two required parameters that are [progressNumber] and
-  /// [maxNumber]. Also have some default parameter and optional parameters.
   CircleChart({
     Key? key,
     required this.progressNumber,
@@ -34,7 +29,6 @@ class CircleChart extends StatefulWidget {
   State<StatefulWidget> createState() => CircleChartState();
 }
 
-/// This [CircleChartState] class k'nd of class that handle animation and state of [CircleChart] widget.
 class CircleChartState extends State<CircleChart>
     with SingleTickerProviderStateMixin {
   late CirclePainter _painter;
@@ -43,7 +37,6 @@ class CircleChartState extends State<CircleChart>
   double _fraction = 0.0;
   double _lastProgressNumber = 0.01;
 
-  /// Animation controller and animation initialized in this method called [initState]
   @override
   void initState() {
     super.initState();
@@ -80,7 +73,6 @@ class CircleChartState extends State<CircleChart>
 
   @override
   Widget build(BuildContext context) {
-    /// [CirclePainter] object created here for using as painter.
     _painter = CirclePainter(
       fraction: _fraction,
       progressNumber: widget.progressNumber,

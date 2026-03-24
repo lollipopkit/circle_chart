@@ -2,10 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// A class that extends the [CustomPainter] to paint the requested circle
-/// First two define the  animated value and up value. Other ones for
-/// controlling the animation moves.
-/// Also this class has [backgroundColor] and [progressColor] to control these colors.
 class CirclePainter extends CustomPainter {
   final Color? progressColor;
   final Color? backgroundColor;
@@ -15,8 +11,6 @@ class CirclePainter extends CustomPainter {
   final double fraction;
   final Paint _paint;
 
-  /// The [CirclePainter] constructor has four required parameters that are [progressNumber],
-  /// [maxNumber], [fraction] and [animation].
   CirclePainter({
     required this.progressNumber,
     required this.lastProgressNumber,
@@ -30,8 +24,6 @@ class CirclePainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round;
 
-  /// The [paint] method is called whenever the custom object needs to be repainted.
-  /// This method make actual painting according to given values.
   @override
   void paint(Canvas canvas, Size size) {
     _paint.color = backgroundColor ?? Colors.black12;
@@ -51,9 +43,6 @@ class CirclePainter extends CustomPainter {
         Offset.zero & size, startAngle, progressRadians, false, _paint);
   }
 
-  /// The [shouldRepaint] method is called when a new instance of the class
-  /// is provided, to check if the new instance actually represents different
-  /// information.
   @override
   bool shouldRepaint(CirclePainter oldDelegate) {
     return oldDelegate.fraction != fraction;
