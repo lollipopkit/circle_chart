@@ -21,9 +21,10 @@ class CircleChart extends StatefulWidget {
     this.progressColor,
     this.width = 128,
     this.height = 128,
-  }) : super(key: key) {
-    assert(progressNumber > 0 && maxNumber > 0 && progressNumber < maxNumber);
-  }
+  })  : assert(maxNumber > 0, 'maxNumber must be greater than 0'),
+        assert(progressNumber > 0 && progressNumber < maxNumber,
+            'progressNumber must be greater than 0 and less than maxNumber'),
+        super(key: key);
 
   @override
   State<StatefulWidget> createState() => CircleChartState();
@@ -50,7 +51,19 @@ class CircleChartState extends State<CircleChart>
           _fraction = _animation.value;
         });
       });
+    _painter = _createPainter();
     _controller.forward();
+  }
+
+  CirclePainter _createPainter() {
+    return CirclePainter(
+      getFraction: () => _fraction,
+      progressNumber: widget.progressNumber,
+      lastProgressNumber: _lastProgressNumber,
+      maxNumber: widget.maxNumber,
+      backgroundColor: widget.backgroundColor,
+      progressColor: widget.progressColor,
+    );
   }
 
   @override
@@ -64,23 +77,14 @@ class CircleChartState extends State<CircleChart>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.progressNumber != widget.progressNumber) {
       _lastProgressNumber = oldWidget.progressNumber;
+      _painter = _createPainter();
       _controller.reset();
       _controller.forward();
     }
   }
 
-  MediaQueryData get media => MediaQuery.of(context);
-
   @override
   Widget build(BuildContext context) {
-    _painter = CirclePainter(
-      fraction: _fraction,
-      progressNumber: widget.progressNumber,
-      lastProgressNumber: _lastProgressNumber,
-      maxNumber: widget.maxNumber,
-      backgroundColor: widget.backgroundColor,
-      progressColor: widget.progressColor,
-    );
     return Container(
       alignment: Alignment.center,
       width: widget.width,

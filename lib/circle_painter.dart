@@ -8,29 +8,34 @@ class CirclePainter extends CustomPainter {
   final double progressNumber;
   final double lastProgressNumber;
   final int maxNumber;
-  final double fraction;
-  final Paint _paint;
+  final double Function() getFraction;
+  final Paint _backgroundPaint;
+  final Paint _progressPaint;
 
   CirclePainter({
     required this.progressNumber,
     required this.lastProgressNumber,
     required this.maxNumber,
-    required this.fraction,
+    required this.getFraction,
     this.backgroundColor,
     this.progressColor,
-  }) : _paint = Paint()
-          ..color = Colors.white
+  })  : _backgroundPaint = Paint()
+          ..color = backgroundColor ?? Colors.black12
+          ..strokeWidth = 10.0
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round,
+        _progressPaint = Paint()
+          ..color = progressColor ?? Colors.blue
           ..strokeWidth = 10.0
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round;
 
   @override
   void paint(Canvas canvas, Size size) {
-    _paint.color = backgroundColor ?? Colors.black12;
-    canvas.drawArc(Offset.zero & size, -math.pi, 2 * math.pi, false, _paint);
+    canvas.drawArc(
+        Offset.zero & size, -math.pi, 2 * math.pi, false, _backgroundPaint);
 
-    _paint.color = progressColor ?? Colors.blue;
-
+    final double fraction = getFraction();
     final double lastPercent = lastProgressNumber / maxNumber;
     final double expectPercent = progressNumber / maxNumber;
     final double realtimePercent =
@@ -40,11 +45,12 @@ class CirclePainter extends CustomPainter {
     final double startAngle = -math.pi * 1.5;
 
     canvas.drawArc(
-        Offset.zero & size, startAngle, progressRadians, false, _paint);
+        Offset.zero & size, startAngle, progressRadians, false, _progressPaint);
   }
 
   @override
   bool shouldRepaint(CirclePainter oldDelegate) {
-    return oldDelegate.fraction != fraction;
+    return oldDelegate.getFraction() != getFraction() ||
+        oldDelegate.progressNumber != progressNumber;
   }
 }
