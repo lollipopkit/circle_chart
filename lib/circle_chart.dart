@@ -34,7 +34,6 @@ class CircleChartState extends State<CircleChart>
     with SingleTickerProviderStateMixin {
   late Animation<double> _animation;
   late AnimationController _controller;
-  double _fraction = 0.0;
   double _lastProgressNumber = 0.0;
 
   @override
@@ -44,12 +43,7 @@ class CircleChartState extends State<CircleChart>
         AnimationController(duration: widget.animationDuration, vsync: this);
     _animation = Tween(begin: 0.0, end: 1.0)
         .chain(CurveTween(curve: Curves.fastEaseInToSlowEaseOut))
-        .animate(_controller)
-      ..addListener(() {
-        setState(() {
-          _fraction = _animation.value;
-        });
-      });
+        .animate(_controller);
     _controller.forward();
   }
 
@@ -81,7 +75,7 @@ class CircleChartState extends State<CircleChart>
           animation: _controller,
           builder: (_, __) => CustomPaint(
             painter: CirclePainter(
-              fraction: _fraction,
+              fraction: _animation.value,
               progressNumber: widget.progressNumber,
               lastProgressNumber: _lastProgressNumber,
               maxNumber: widget.maxNumber,

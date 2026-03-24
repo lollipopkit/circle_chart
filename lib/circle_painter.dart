@@ -50,6 +50,10 @@ class CirclePainter extends CustomPainter {
   @override
   bool shouldRepaint(CirclePainter oldDelegate) {
     return oldDelegate.fraction != fraction ||
-        oldDelegate.progressNumber != progressNumber;
+        oldDelegate.progressNumber != progressNumber ||
+        oldDelegate.lastProgressNumber != lastProgressNumber ||
+        oldDelegate.maxNumber != maxNumber ||
+        oldDelegate.backgroundColor != backgroundColor ||
+        oldDelegate.progressColor != progressColor;
   }
 }
