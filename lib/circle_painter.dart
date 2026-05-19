@@ -48,7 +48,7 @@ class CirclePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(CirclePainter oldDelegate) {
+  bool shouldRepaint(covariant CirclePainter oldDelegate) {
     return oldDelegate.fraction != fraction ||
         oldDelegate.progressNumber != progressNumber ||
         oldDelegate.lastProgressNumber != lastProgressNumber ||

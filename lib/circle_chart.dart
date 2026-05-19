@@ -11,9 +11,10 @@ class CircleChart extends StatefulWidget {
   final Duration animationDuration;
   final Color? progressColor;
   final Color? backgroundColor;
+  final List<Widget> children;
 
-  CircleChart({
-    Key? key,
+  const CircleChart({
+    super.key,
     required this.progressNumber,
     required this.maxNumber,
     this.animationDuration = const Duration(seconds: 1),
@@ -21,10 +22,10 @@ class CircleChart extends StatefulWidget {
     this.progressColor,
     this.width = 128,
     this.height = 128,
+    this.children = const <Widget>[],
   })  : assert(maxNumber > 0, 'maxNumber must be greater than 0'),
         assert(progressNumber >= 0 && progressNumber < maxNumber,
-            'progressNumber must be greater than or equal to 0 and less than maxNumber'),
-        super(key: key);
+            'progressNumber must be greater than or equal to 0 and less than maxNumber');
 
   @override
   State<StatefulWidget> createState() => CircleChartState();
@@ -71,18 +72,37 @@ class CircleChartState extends State<CircleChart>
       height: widget.height,
       child: AspectRatio(
         aspectRatio: 1.0,
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (_, __) => CustomPaint(
-            painter: CirclePainter(
-              fraction: _animation.value,
-              progressNumber: widget.progressNumber,
-              lastProgressNumber: _lastProgressNumber,
-              maxNumber: widget.maxNumber,
-              backgroundColor: widget.backgroundColor,
-              progressColor: widget.progressColor,
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            Positioned.fill(
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (_, __) => CustomPaint(
+                  painter: CirclePainter(
+                    fraction: _animation.value,
+                    progressNumber: widget.progressNumber,
+                    lastProgressNumber: _lastProgressNumber,
+                    maxNumber: widget.maxNumber,
+                    backgroundColor: widget.backgroundColor,
+                    progressColor: widget.progressColor,
+                  ),
+                ),
+              ),
             ),
-          ),
+            if (widget.children.isNotEmpty)
+              Positioned.fill(
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: widget.children,
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );
