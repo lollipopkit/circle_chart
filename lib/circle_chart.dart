@@ -45,7 +45,17 @@ class CircleChartState extends State<CircleChart>
     _animation = Tween(begin: 0.0, end: 1.0)
         .chain(CurveTween(curve: Curves.fastEaseInToSlowEaseOut))
         .animate(_controller);
-    _controller.forward();
+    // The first frame paints the number it was given, rather than sweeping up
+    // to it from zero.
+    //
+    // A widget is built again for reasons that have nothing to do with its
+    // value: a window resized, a column layout that swapped one list for
+    // another, a tab returned to. Sweeping from zero each time reads as the
+    // value having dropped and recovered — one that was showing 50% blinked to
+    // 0% and climbed back. What is worth animating is a change, and
+    // [didUpdateWidget] animates those, from the old value to the new one.
+    _lastProgressNumber = widget.progressNumber;
+    _controller.value = 1.0;
   }
 
   @override
