@@ -1,4 +1,4 @@
-library circle_chart;
+library;
 
 import 'package:circle_chart/circle_painter.dart';
 import 'package:flutter/material.dart';
