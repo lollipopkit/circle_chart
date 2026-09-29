@@ -1,7 +1,7 @@
 import 'package:circle_chart/circle_chart.dart';
 import 'package:circle_chart/circle_painter.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The fraction of the ring actually painted, read off the painter.
 double painted(WidgetTester tester) {

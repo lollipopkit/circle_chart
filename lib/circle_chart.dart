@@ -1,7 +1,7 @@
 library;
 
 import 'package:circle_chart/circle_painter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CircleChart extends StatefulWidget {
   final double progressNumber;
@@ -88,7 +88,7 @@ class CircleChartState extends State<CircleChart>
             Positioned.fill(
               child: AnimatedBuilder(
                 animation: _controller,
-                builder: (_, __) => CustomPaint(
+                builder: (_, _) => CustomPaint(
                   painter: CirclePainter(
                     fraction: _animation.value,
                     progressNumber: widget.progressNumber,
